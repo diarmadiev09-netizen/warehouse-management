@@ -1,0 +1,18 @@
+Серверге қосылды: localhost/127.0.0.1:5050
+Server: Қойма серверіне қош келдіңіз! Командалар: HELLO, STOCK <артикул>, OUT <артикул> <саны>, LIST, TIME, BYE
+Client: Сәлем, сервер!
+Server: Хабарлама қабылданды: Сәлем, сервер!
+Client: HELLO
+Server: Сәлем, клиент! Хабарлама қабылданды.
+Client: STOCK EL-1001
+Server: EL-1001 қалдығы: 98 дана
+Client: OUT EL-1001 5
+Server: ОК: EL-1001 −5, қалдық 93
+Client: OUT AT-3001 100
+Server: ҚАТЕ: қалдық жеткіліксіз (13)
+Client: STOCK XX-0000
+Server: ҚАТЕ: XX-0000 тауары табылмады
+Client: TIME
+Server: Сервер уақыты: 23:50:59
+Client: BYE
+Server: Сау болыңыз!

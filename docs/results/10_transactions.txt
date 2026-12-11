@@ -1,0 +1,77 @@
+=== Сценарий 1. Сәтті транзакция: ауыстыру құжаты (COMMIT) ===
+ warehouse_id | quantity 
+--------------+----------
+            1 |        8
+            2 |       44
+            3 |       36
+(3 rows)
+
+BEGIN
+INSERT 0 1
+INSERT 0 1
+COMMIT
+ warehouse_id | quantity 
+--------------+----------
+            1 |        3
+            2 |       49
+            3 |       36
+(3 rows)
+
+=== Сценарий 2. Атомарлық: екінші жол қате → бүкіл құжат ROLLBACK ===
+BEGIN
+INSERT 0 1
+INSERT 0 1
+ERROR:  Қоймада тауар жеткіліксіз: қойма=1, тауар=2, қалдық=25, қажет=999999
+CONTEXT:  PL/pgSQL function fn_change_stock(bigint,bigint,integer) line 11 at RAISE
+SQL statement "SELECT fn_change_stock(m.warehouse_id, NEW.product_id, -NEW.quantity)"
+PL/pgSQL function trg_fn_apply_movement_item() line 16 at PERFORM
+ROLLBACK
+ doc_saved 
+-----------
+         0
+(1 row)
+
+=== Сценарий 3. SAVEPOINT: жартылай болдырмау ===
+BEGIN
+INSERT 0 1
+SAVEPOINT
+ERROR:  duplicate key value violates unique constraint "categories_name_key"
+DETAIL:  Key (name)=(Электроника) already exists.
+ROLLBACK
+INSERT 0 1
+COMMIT
+      name       
+-----------------
+ Уақытша санат 1
+ Уақытша санат 2
+(2 rows)
+
+DELETE 2
+=== Сценарий 4. Оқшаулау деңгейі REPEATABLE READ: тұрақты снимок ===
+BEGIN
+ first_read 
+------------
+          3
+(1 row)
+
+ second_read 
+-------------
+           3
+(1 row)
+
+COMMIT
+=== Сценарий 5. Бұғаттау: SELECT ... FOR UPDATE NOWAIT ===
+                      info                       
+-------------------------------------------------
+ FOR UPDATE сценарийі екі терминалда көрсетіледі
+(1 row)
+
+=== Сценарий 1-дің әсерін кері қайтару (сторно) ===
+DELETE 1
+ warehouse_id | quantity 
+--------------+----------
+            1 |        8
+            2 |       44
+            3 |       36
+(3 rows)
+

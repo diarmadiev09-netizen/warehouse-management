@@ -1,0 +1,122 @@
+DROP SCHEMA
+NOTICE:  schema "exp" does not exist, skipping
+CREATE SCHEMA
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE PROCEDURE
+NOTICE:  table "movement_items" does not exist, skipping
+NOTICE:  table "movements" does not exist, skipping
+CALL
+CALL
+CALL
+=== Эксперимент хаттамасы ===
+ n_rows  | query_code | variant  | run_no | exec_ms |                    plan_node                    
+---------+------------+----------+--------+---------+-------------------------------------------------
+   10000 | Q1         | no_index |      1 |   0.312 | Index Scan, Seq Scan
+   10000 | Q1         | no_index |      2 |   0.260 | Index Scan, Seq Scan
+   10000 | Q1         | no_index |      3 |   0.259 | Index Scan, Seq Scan
+   10000 | Q1         | no_index |      4 |   0.264 | Index Scan, Seq Scan
+   10000 | Q1         | no_index |      5 |   0.266 | Index Scan, Seq Scan
+   10000 | Q1         | index    |      1 |   0.024 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+   10000 | Q1         | index    |      2 |   0.027 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+   10000 | Q1         | index    |      3 |   0.024 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+   10000 | Q1         | index    |      4 |   0.023 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+   10000 | Q1         | index    |      5 |   0.023 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+   10000 | Q2         | no_index |      1 |   0.869 | Seq Scan
+   10000 | Q2         | no_index |      2 |   0.903 | Seq Scan
+   10000 | Q2         | no_index |      3 |   0.875 | Seq Scan
+   10000 | Q2         | no_index |      4 |   0.857 | Seq Scan
+   10000 | Q2         | no_index |      5 |   0.882 | Seq Scan
+   10000 | Q2         | index    |      1 |   0.144 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+   10000 | Q2         | index    |      2 |   0.144 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+   10000 | Q2         | index    |      3 |   0.140 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+   10000 | Q2         | index    |      4 |   0.325 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+   10000 | Q2         | index    |      5 |   0.122 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+   10000 | Q3         | no_index |      1 |   0.110 | Seq Scan
+   10000 | Q3         | no_index |      2 |   0.118 | Seq Scan
+   10000 | Q3         | no_index |      3 |   0.104 | Seq Scan
+   10000 | Q3         | no_index |      4 |   0.104 | Seq Scan
+   10000 | Q3         | no_index |      5 |   0.104 | Seq Scan
+   10000 | Q3         | index    |      1 |   0.005 | Index Scan
+   10000 | Q3         | index    |      2 |   0.005 | Index Scan
+   10000 | Q3         | index    |      3 |   0.004 | Index Scan
+   10000 | Q3         | index    |      4 |   0.004 | Index Scan
+   10000 | Q3         | index    |      5 |   0.006 | Index Scan
+  100000 | Q1         | no_index |      1 |   2.611 | Index Scan, Seq Scan
+  100000 | Q1         | no_index |      2 |   2.494 | Index Scan, Seq Scan
+  100000 | Q1         | no_index |      3 |   2.524 | Index Scan, Seq Scan
+  100000 | Q1         | no_index |      4 |   2.542 | Index Scan, Seq Scan
+  100000 | Q1         | no_index |      5 |   3.492 | Index Scan, Seq Scan
+  100000 | Q1         | index    |      1 |   0.143 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+  100000 | Q1         | index    |      2 |   0.135 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+  100000 | Q1         | index    |      3 |   0.118 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+  100000 | Q1         | index    |      4 |   0.146 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+  100000 | Q1         | index    |      5 |   0.130 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+  100000 | Q2         | no_index |      1 |   9.012 | Seq Scan
+  100000 | Q2         | no_index |      2 |   8.865 | Seq Scan
+  100000 | Q2         | no_index |      3 |   8.900 | Seq Scan
+  100000 | Q2         | no_index |      4 |   8.866 | Seq Scan
+  100000 | Q2         | no_index |      5 |   8.896 | Seq Scan
+  100000 | Q2         | index    |      1 |   1.048 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+  100000 | Q2         | index    |      2 |   0.786 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+  100000 | Q2         | index    |      3 |   0.788 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+  100000 | Q2         | index    |      4 |   0.804 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+  100000 | Q2         | index    |      5 |   0.766 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+  100000 | Q3         | no_index |      1 |   1.050 | Seq Scan
+  100000 | Q3         | no_index |      2 |   0.996 | Seq Scan
+  100000 | Q3         | no_index |      3 |   1.138 | Seq Scan
+  100000 | Q3         | no_index |      4 |   1.067 | Seq Scan
+  100000 | Q3         | no_index |      5 |   1.038 | Seq Scan
+  100000 | Q3         | index    |      1 |   0.003 | Index Scan
+  100000 | Q3         | index    |      2 |   0.004 | Index Scan
+  100000 | Q3         | index    |      3 |   0.003 | Index Scan
+  100000 | Q3         | index    |      4 |   0.003 | Index Scan
+  100000 | Q3         | index    |      5 |   0.003 | Index Scan
+ 1000000 | Q1         | no_index |      1 |  18.333 | Index Scan, Seq Scan
+ 1000000 | Q1         | no_index |      2 |  18.711 | Index Scan, Seq Scan
+ 1000000 | Q1         | no_index |      3 |  17.659 | Index Scan, Seq Scan
+ 1000000 | Q1         | no_index |      4 |  18.223 | Index Scan, Seq Scan
+ 1000000 | Q1         | no_index |      5 |  17.602 | Index Scan, Seq Scan
+ 1000000 | Q1         | index    |      1 |   2.889 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+ 1000000 | Q1         | index    |      2 |   1.587 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+ 1000000 | Q1         | index    |      3 |   1.602 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+ 1000000 | Q1         | index    |      4 |   1.494 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+ 1000000 | Q1         | index    |      5 |   1.438 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+ 1000000 | Q2         | no_index |      1 |  49.094 | Seq Scan
+ 1000000 | Q2         | no_index |      2 |  49.975 | Seq Scan
+ 1000000 | Q2         | no_index |      3 |  48.159 | Seq Scan
+ 1000000 | Q2         | no_index |      4 |  52.430 | Seq Scan
+ 1000000 | Q2         | no_index |      5 |  48.165 | Seq Scan
+ 1000000 | Q2         | index    |      1 |  13.459 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+ 1000000 | Q2         | index    |      2 |  12.538 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+ 1000000 | Q2         | index    |      3 |  13.304 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+ 1000000 | Q2         | index    |      4 |   9.300 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+ 1000000 | Q2         | index    |      5 |   8.988 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+ 1000000 | Q3         | no_index |      1 |   8.973 | Seq Scan
+ 1000000 | Q3         | no_index |      2 |  11.874 | Seq Scan
+ 1000000 | Q3         | no_index |      3 |  12.496 | Seq Scan
+ 1000000 | Q3         | no_index |      4 |  13.393 | Seq Scan
+ 1000000 | Q3         | no_index |      5 |  12.162 | Seq Scan
+ 1000000 | Q3         | index    |      1 |   0.005 | Index Scan
+ 1000000 | Q3         | index    |      2 |   0.005 | Index Scan
+ 1000000 | Q3         | index    |      3 |   0.004 | Index Scan
+ 1000000 | Q3         | index    |      4 |   0.005 | Index Scan
+ 1000000 | Q3         | index    |      5 |   0.004 | Index Scan
+(90 rows)
+
+=== Жиынтық кесте ===
+ n_rows  | query_code | avg_no_index_ms | sd_no_index | avg_index_ms | sd_index | speedup_k | time_reduction_pct |    plan_no_index     |                   plan_index                    
+---------+------------+-----------------+-------------+--------------+----------+-----------+--------------------+----------------------+-------------------------------------------------
+   10000 | Q1         |           0.272 |       0.022 |        0.024 |    0.002 |      11.2 |               91.1 | Index Scan, Seq Scan | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+  100000 | Q1         |           2.733 |       0.427 |        0.134 |    0.011 |      20.3 |               95.1 | Index Scan, Seq Scan | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+ 1000000 | Q1         |          18.106 |       0.470 |        1.802 |    0.611 |      10.0 |               90.0 | Index Scan, Seq Scan | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+   10000 | Q2         |           0.877 |       0.017 |        0.175 |    0.084 |       5.0 |               80.1 | Seq Scan             | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+  100000 | Q2         |           8.908 |       0.060 |        0.838 |    0.118 |      10.6 |               90.6 | Seq Scan             | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+ 1000000 | Q2         |          49.565 |       1.770 |       11.518 |    2.198 |       4.3 |               76.8 | Seq Scan             | Bitmap Heap Scan, Bitmap Index Scan, Index Scan
+   10000 | Q3         |           0.108 |       0.006 |        0.005 |    0.001 |      22.5 |               95.6 | Seq Scan             | Index Scan
+  100000 | Q3         |           1.058 |       0.052 |        0.003 |    0.000 |     330.6 |               99.7 | Seq Scan             | Index Scan
+ 1000000 | Q3         |          11.780 |       1.669 |        0.005 |    0.001 |    2560.8 |              100.0 | Seq Scan             | Index Scan
+(9 rows)
+
+COPY 90

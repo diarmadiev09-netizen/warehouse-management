@@ -1,0 +1,93 @@
+﻿Pager usage is off.
+docker : NOTICE:  schema "iros" does not exist, skipping
+At line:1 char:470
++ ... ding utf8 | docker exec -i warehouse-postgres psql -U postgres -d war ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (NOTICE:  schema...exist, skipping:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+DROP SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE PROCEDURE
+CREATE PROCEDURE
+CREATE PROCEDURE
+NOTICE:  table "movement_items" does not exist, skipping
+NOTICE:  table "movements" does not exist, skipping
+NOTICE:  index "ix_items_product" does not exist, skipping
+NOTICE:  index "ix_items_movement" does not exist, skipping
+NOTICE:  index "ix_mov_date" does not exist, skipping
+NOTICE:  index "ix_mov_doc" does not exist, skipping
+NOTICE:  index "ix_items_product" does not exist, skipping
+NOTICE:  index "ix_items_movement" does not exist, skipping
+NOTICE:  index "ix_mov_date" does not exist, skipping
+NOTICE:  index "ix_mov_doc" does not exist, skipping
+CALL
+NOTICE:  index "ix_items_product" does not exist, skipping
+NOTICE:  index "ix_items_movement" does not exist, skipping
+NOTICE:  index "ix_mov_date" does not exist, skipping
+NOTICE:  index "ix_mov_doc" does not exist, skipping
+NOTICE:  index "ix_items_product" does not exist, skipping
+NOTICE:  index "ix_items_movement" does not exist, skipping
+NOTICE:  index "ix_mov_date" does not exist, skipping
+NOTICE:  index "ix_mov_doc" does not exist, skipping
+CALL
+NOTICE:  index "ix_items_product" does not exist, skipping
+NOTICE:  index "ix_items_movement" does not exist, skipping
+NOTICE:  index "ix_mov_date" does not exist, skipping
+NOTICE:  index "ix_mov_doc" does not exist, skipping
+NOTICE:  index "ix_items_product" does not exist, skipping
+NOTICE:  index "ix_items_movement" does not exist, skipping
+NOTICE:  index "ix_mov_date" does not exist, skipping
+NOTICE:  index "ix_mov_doc" does not exist, skipping
+CALL
+NOTICE:  index "ix_items_product" does not exist, skipping
+NOTICE:  index "ix_items_movement" does not exist, skipping
+NOTICE:  index "ix_mov_date" does not exist, skipping
+NOTICE:  index "ix_mov_doc" does not exist, skipping
+NOTICE:  index "ix_items_product" does not exist, skipping
+NOTICE:  index "ix_items_movement" does not exist, skipping
+NOTICE:  index "ix_mov_date" does not exist, skipping
+NOTICE:  index "ix_mov_doc" does not exist, skipping
+CALL
+=== Жиынтық: орташа, min, max, стандартты ауытқу ===
+ n_rows  | query_code | variant  | avg_ms | min_ms | max_ms | sd_ms  |                      plan                       | rows_out 
+---------+------------+----------+--------+--------+--------+--------+-------------------------------------------------+----------
+    1000 | Q1         | no_index |  0.065 |  0.058 |  0.074 | 0.0061 | Seq Scan                                        |        1
+    1000 | Q1         | index    |  0.038 |  0.035 |  0.041 | 0.0029 | Index Scan, Seq Scan                            |        1
+   10000 | Q1         | no_index |  0.287 |  0.255 |  0.331 | 0.0294 | Index Scan, Seq Scan                            |       13
+   10000 | Q1         | index    |  0.028 |  0.023 |  0.037 | 0.0055 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan |       13
+  100000 | Q1         | no_index |  2.647 |  2.547 |  2.720 | 0.0723 | Index Scan, Seq Scan                            |       89
+  100000 | Q1         | index    |  0.132 |  0.122 |  0.145 | 0.0091 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan |       89
+ 1000000 | Q1         | no_index | 14.247 | 13.944 | 14.577 | 0.2882 | Index Scan, Seq Scan                            |     1068
+ 1000000 | Q1         | index    |  1.596 |  1.470 |  1.892 | 0.1709 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan |     1068
+    1000 | Q2         | no_index |  0.108 |  0.100 |  0.121 | 0.0087 | Seq Scan                                        |        2
+    1000 | Q2         | index    |  0.104 |  0.094 |  0.114 | 0.0084 | Bitmap Heap Scan, Bitmap Index Scan, Seq Scan   |        2
+   10000 | Q2         | no_index |  0.927 |  0.887 |  0.979 | 0.0332 | Seq Scan                                        |        6
+   10000 | Q2         | index    |  0.079 |  0.076 |  0.087 | 0.0044 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan |        6
+  100000 | Q2         | no_index |  9.784 |  9.108 | 10.908 | 0.6701 | Seq Scan                                        |        7
+  100000 | Q2         | index    |  0.785 |  0.759 |  0.846 | 0.0352 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan |        7
+ 1000000 | Q2         | no_index | 38.776 | 38.487 | 39.065 | 0.2560 | Seq Scan                                        |        7
+ 1000000 | Q2         | index    |  9.666 |  8.411 | 14.061 | 2.4632 | Bitmap Heap Scan, Bitmap Index Scan, Index Scan |        7
+    1000 | Q3         | no_index |  0.013 |  0.012 |  0.013 | 0.0005 | Seq Scan                                        |        1
+    1000 | Q3         | index    |  0.014 |  0.014 |  0.014 | 0.0000 | Seq Scan                                        |        1
+   10000 | Q3         | no_index |  0.111 |  0.109 |  0.113 | 0.0016 | Seq Scan                                        |        1
+   10000 | Q3         | index    |  0.004 |  0.003 |  0.006 | 0.0012 | Index Scan                                      |        1
+  100000 | Q3         | no_index |  1.135 |  1.001 |  1.305 | 0.1152 | Seq Scan                                        |        1
+  100000 | Q3         | index    |  0.004 |  0.004 |  0.004 | 0.0000 | Index Scan                                      |        1
+ 1000000 | Q3         | no_index |  7.921 |  7.802 |  8.112 | 0.1184 | Seq Scan                                        |        1
+ 1000000 | Q3         | index    |  0.005 |  0.004 |  0.006 | 0.0008 | Index Scan                                      |        1
+(24 rows)
+
+COPY 120
+=== Q1, 100 000 жол, ИНДЕКССІЗ ===
+=== Q2, 100 000 жол, ИНДЕКССІЗ ===
+NOTICE:  index "ix_items_product" does not exist, skipping
+NOTICE:  index "ix_items_movement" does not exist, skipping
+NOTICE:  index "ix_mov_date" does not exist, skipping
+NOTICE:  index "ix_mov_doc" does not exist, skipping
+=== Q1, 100 000 жол, ИНДЕКСПЕН ===
+=== Q2, 100 000 жол, ИНДЕКСПЕН ===

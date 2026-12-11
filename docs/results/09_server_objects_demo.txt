@@ -1,0 +1,124 @@
+=== VIEW: v_stock_details (АЗ / ТАУСЫЛДЫ мәртебелі позициялар) ===
+ warehouse_name  |   sku   |        product_name         | quantity | min_stock | stock_status 
+-----------------+---------+-----------------------------+----------+-----------+--------------
+ Оңтүстік қойма  | EL-1001 | Смартфон Samsung Galaxy A55 |        5 |        15 | АЗ
+ Оңтүстік қойма  | KT-5001 | Қағаз А4 SvetoCopy 500 п.   |       23 |        70 | АЗ
+ Оңтүстік қойма  | TX-6001 | Кір жуғыш ұнтақ Ariel 3 кг  |       13 |        40 | АЗ
+ Орталық қойма   | EL-1003 | Құлаққап JBL Tune 520BT     |        8 |        25 | АЗ
+ Орталық қойма   | TT-2003 | Электр шәйнек Tefal 1,7 л   |        6 |        20 | АЗ
+ Солтүстік қойма | AT-3001 | Күріш «Лаззат» 5 кг         |       13 |        40 | АЗ
+ Солтүстік қойма | KM-4001 | Цемент М400 50 кг           |       26 |        80 | АЗ
+(7 rows)
+
+=== VIEW: v_warehouse_summary ===
+ warehouse_id | warehouse_name  |  city   | products_in_stock | total_units | total_value | low_stock_positions 
+--------------+-----------------+---------+-------------------+-------------+-------------+---------------------
+            1 | Орталық қойма   | Алматы  |                30 |        2531 | 31270690.00 |                   2
+            2 | Солтүстік қойма | Астана  |                30 |        2877 | 35742430.00 |                   2
+            3 | Оңтүстік қойма  | Шымкент |                30 |        2590 | 26224300.00 |                   3
+(3 rows)
+
+=== MATERIALIZED VIEW: mv_product_turnover (ТОП-5 сатылым) ===
+   sku   |        product_name         | qty_in | qty_out | qty_written_off | sales_amount 
+---------+-----------------------------+--------+---------+-----------------+--------------
+ EL-1001 | Смартфон Samsung Galaxy A55 |    270 |     169 |               3 |  32108310.00
+ EL-1002 | Ноутбук Lenovo IdeaPad 5    |    152 |      86 |               2 |  30099140.00
+ TT-2002 | Кір жуғыш машина LG F2J3    |     80 |      54 |               0 |  14039460.00
+ TT-2001 | Тоңазытқыш Indesit DS 4180  |    105 |      60 |               2 |  13199400.00
+ EL-1003 | Құлаққап JBL Tune 520BT     |    375 |     286 |               1 |   7147140.00
+(5 rows)
+
+=== FUNCTION: fn_product_balance — EL-1001 қалдығы әр түрлі күнге ===
+  on_date   | all_warehouses | central_wh 
+------------+----------------+------------
+ 2026-01-31 |            138 |         48
+ 2026-03-31 |            158 |         36
+ 2026-05-31 |            152 |         41
+ 2026-07-31 |            154 |         60
+ 2026-09-30 |            125 |         54
+ 2026-11-30 |            118 |         26
+(6 rows)
+
+=== FUNCTION: fn_low_stock(2) — Солтүстік қойма ===
+ warehouse_name  |   sku   |    product_name     | quantity | min_stock | shortage 
+-----------------+---------+---------------------+----------+-----------+----------
+ Солтүстік қойма | KM-4001 | Цемент М400 50 кг   |       26 |        80 |       54
+ Солтүстік қойма | AT-3001 | Күріш «Лаззат» 5 кг |       13 |        40 |       27
+(2 rows)
+
+=== PROCEDURE + TRIGGER: кіріс құжатын тіркеу, қалдық автоматты өседі ===
+BEGIN
+ warehouse_id | product_id | before 
+--------------+------------+--------
+            2 |         16 |     26
+(1 row)
+
+ p_movement_id 
+---------------
+           614
+(1 row)
+
+ warehouse_id | product_id | after 
+--------------+------------+-------
+            2 |         11 |    63
+            2 |         16 |   126
+(2 rows)
+
+ audit_id | warehouse_id | product_id | old_quantity | new_quantity | operation | changed_by 
+----------+--------------+------------+--------------+--------------+-----------+------------
+     1469 |            2 |         11 |           13 |           63 | UPDATE    | postgres
+     1468 |            2 |         16 |           26 |          126 | UPDATE    | postgres
+(2 rows)
+
+=== TRIGGER: жеткіліксіз қалдықпен шығыс — бас тартылады ===
+SAVEPOINT
+ERROR:  Қоймада тауар жеткіліксіз: қойма=1, тауар=2, қалдық=25, қажет=100000
+CONTEXT:  PL/pgSQL function fn_change_stock(bigint,bigint,integer) line 11 at RAISE
+SQL statement "SELECT fn_change_stock(m.warehouse_id, NEW.product_id, -NEW.quantity)"
+PL/pgSQL function trg_fn_apply_movement_item() line 16 at PERFORM
+SQL statement "INSERT INTO movement_items(movement_id, product_id, quantity, unit_price)
+        VALUES (p_movement_id,
+                (it->>'product_id')::BIGINT,
+                (it->>'quantity')::INTEGER,
+                COALESCE((it->>'unit_price')::NUMERIC,
+                         (SELECT price FROM products WHERE product_id = (it->>'product_id')::BIGINT)))"
+PL/pgSQL function sp_register_movement(character varying,character varying,bigint,bigint,jsonb,bigint,bigint,character varying,bigint) line 15 at SQL statement
+ROLLBACK
+=== TRIGGER: белсенді емес тауармен операция — бас тартылады ===
+SAVEPOINT
+ERROR:  Белсенді емес тауармен операция жасауға болмайды (тауар=24)
+CONTEXT:  PL/pgSQL function trg_fn_apply_movement_item() line 10 at RAISE
+SQL statement "INSERT INTO movement_items(movement_id, product_id, quantity, unit_price)
+        VALUES (p_movement_id,
+                (it->>'product_id')::BIGINT,
+                (it->>'quantity')::INTEGER,
+                COALESCE((it->>'unit_price')::NUMERIC,
+                         (SELECT price FROM products WHERE product_id = (it->>'product_id')::BIGINT)))"
+PL/pgSQL function sp_register_movement(character varying,character varying,bigint,bigint,jsonb,bigint,bigint,character varying,bigint) line 15 at SQL statement
+ROLLBACK
+=== TRIGGER: құжат жолын UPDATE — бас тартылады ===
+SAVEPOINT
+ERROR:  Құжат жолын жеке өзгертуге/жоюға болмайды. Бүкіл құжатты жойып, қайта енгізіңіз.
+CONTEXT:  PL/pgSQL function trg_fn_forbid_item_change() line 6 at RAISE
+ROLLBACK
+=== TRIGGER: болашақ күнмен құжат — бас тартылады ===
+SAVEPOINT
+ERROR:  Құжат күні болашақта болмауы тиіс: 2026-12-10 23:52:46.043231
+CONTEXT:  PL/pgSQL function trg_fn_check_movement() line 4 at RAISE
+ROLLBACK
+=== TRIGGER: құжатты жою (сторно) — қалдық кері қайтады ===
+DELETE 1
+ warehouse_id | product_id | after_delete 
+--------------+------------+--------------
+            2 |         11 |           13
+            2 |         16 |           26
+(2 rows)
+
+ROLLBACK
+=== PROCEDURE: материалданған көріністі жаңарту ===
+CALL
+ mv_rows 
+---------
+      30
+(1 row)
+

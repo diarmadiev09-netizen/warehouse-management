@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Қойма — тауар қозғалысын есепке алу</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ============ Кіру беті ============ -->
+<section id="login-view" class="login-wrap">
+    <form id="login-form" class="login-card">
+        <div class="brand big">▦ Қойма<span>есеп жүйесі</span></div>
+        <p class="muted">Тауар қозғалысын есепке алу жүйесіне кіру</p>
+        <label>Логин <input name="username" autocomplete="username" required value="admin"></label>
+        <label>Құпиясөз <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn primary" type="submit">Кіру</button>
+        <p id="login-error" class="error"></p>
+        <p class="hint">Демо: <b>admin</b> / admin123 (ADMIN) · <b>keeper</b> / keeper123 (USER)</p>
+    </form>
+</section>
+
+<!-- ============ Негізгі бет ============ -->
+<div id="app-view" class="hidden">
+    <header class="topbar">
+        <div class="brand">▦ Қойма<span>есеп жүйесі</span></div>
+        <nav id="tabs">
+            <button data-tab="dashboard" class="active">Басты</button>
+            <button data-tab="products">Тауарлар</button>
+            <button data-tab="stock">Қалдықтар</button>
+            <button data-tab="movements">Қозғалыстар</button>
+            <button data-tab="reports">Есептер</button>
+            <button data-tab="audit" class="admin-only">Аудит</button>
+        </nav>
+        <div class="user"><span id="user-label"></span><button id="logout" class="btn ghost small">Шығу</button></div>
+    </header>
+
+    <main>
+        <!-- Басты -->
+        <section id="tab-dashboard" class="tab">
+            <h1>Қоймалар бойынша жиынтық</h1>
+            <div id="wh-cards" class="cards"></div>
+            <h2>Минимумнан төмен қалдықтар <small class="muted">fn_low_stock()</small></h2>
+            <table class="grid" id="low-table"></table>
+        </section>
+
+        <!-- Тауарлар -->
+        <section id="tab-products" class="tab hidden">
+            <div class="toolbar">
+                <h1>Тауарлар</h1>
+                <input id="p-search" placeholder="Атауы немесе артикулы бойынша іздеу…">
+                <select id="p-category"><option value="">Барлық санаттар</option></select>
+                <select id="p-active">
+                    <option value="">Барлығы</option><option value="true">Белсенді</option><option value="false">Белсенді емес</option>
+                </select>
+                <button id="p-add" class="btn primary admin-only">+ Жаңа тауар</button>
+            </div>
+            <table class="grid" id="products-table"></table>
+        </section>
+
+        <!-- Қалдықтар -->
+        <section id="tab-stock" class="tab hidden">
+            <div class="toolbar">
+                <h1>Ағымдағы қалдықтар</h1>
+                <input id="s-search" placeholder="Тауар іздеу…">
+                <select id="s-warehouse"><option value="">Барлық қоймалар</option></select>
+                <select id="s-status">
+                    <option value="">Барлық мәртебе</option><option>ҚАЛЫПТЫ</option><option>АЗ</option><option>ТАУСЫЛДЫ</option>
+                </select>
+            </div>
+            <table class="grid" id="stock-table"></table>
+        </section>
+
+        <!-- Қозғалыстар -->
+        <section id="tab-movements" class="tab hidden">
+            <div class="toolbar">
+                <h1>Қозғалыс құжаттары</h1>
+                <input id="m-doc" placeholder="Құжат нөмірі…" size="12">
+                <select id="m-type">
+                    <option value="">Барлық түрлер</option><option value="IN">Кіріс</option><option value="OUT">Шығыс</option>
+                    <option value="TRANSFER">Ауыстыру</option><option value="WRITE_OFF">Есептен шығару</option>
+                </select>
+                <select id="m-warehouse"><option value="">Барлық қоймалар</option></select>
+                <input id="m-from" type="date"> <input id="m-to" type="date">
+                <button id="m-add" class="btn primary">+ Жаңа құжат</button>
+            </div>
+            <table class="grid" id="movements-table"></table>
+        </section>
+
+        <!-- Есептер -->
+        <section id="tab-reports" class="tab hidden">
+            <div class="toolbar">
+                <h1>Есептер</h1>
+                <button id="r-refresh" class="btn ghost admin-only">↻ mv_product_turnover жаңарту</button>
+            </div>
+            <h2>Айлық сатылым динамикасы <small class="muted">CTE + LAG()</small></h2>
+            <div id="monthly-chart" class="chart"></div>
+            <table class="grid" id="monthly-table"></table>
+            <h2>Сатылым бойынша ТОП-10 тауар <small class="muted">mv_product_turnover</small></h2>
+            <table class="grid" id="turnover-table"></table>
+        </section>
+
+        <!-- Аудит -->
+        <section id="tab-audit" class="tab hidden">
+            <h1>Қалдық өзгерістерінің журналы <small class="muted">stock_audit (триггер)</small></h1>
+            <table class="grid" id="audit-table"></table>
+        </section>
+    </main>
+</div>
+
+<!-- ============ Модальды терезе ============ -->
+<div id="modal" class="modal hidden">
+    <div class="modal-card">
+        <button class="modal-close" id="modal-close">×</button>
+        <div id="modal-body"></div>
+    </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

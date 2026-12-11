@@ -1,0 +1,121 @@
+n_rows,query_code,variant,run_no,exec_ms,plan_node,rows_out
+1000,Q1,no_index,1,0.074,Seq Scan,1
+1000,Q1,no_index,2,0.062,Seq Scan,1
+1000,Q1,no_index,3,0.058,Seq Scan,1
+1000,Q1,no_index,4,0.067,Seq Scan,1
+1000,Q1,no_index,5,0.063,Seq Scan,1
+1000,Q1,index,1,0.041,"Index Scan, Seq Scan",1
+1000,Q1,index,2,0.041,"Index Scan, Seq Scan",1
+1000,Q1,index,3,0.036,"Index Scan, Seq Scan",1
+1000,Q1,index,4,0.036,"Index Scan, Seq Scan",1
+1000,Q1,index,5,0.035,"Index Scan, Seq Scan",1
+10000,Q1,no_index,1,0.266,"Index Scan, Seq Scan",13
+10000,Q1,no_index,2,0.295,"Index Scan, Seq Scan",13
+10000,Q1,no_index,3,0.255,"Index Scan, Seq Scan",13
+10000,Q1,no_index,4,0.331,"Index Scan, Seq Scan",13
+10000,Q1,no_index,5,0.289,"Index Scan, Seq Scan",13
+10000,Q1,index,1,0.028,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",13
+10000,Q1,index,2,0.027,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",13
+10000,Q1,index,3,0.037,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",13
+10000,Q1,index,4,0.024,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",13
+10000,Q1,index,5,0.023,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",13
+100000,Q1,no_index,1,2.720,"Index Scan, Seq Scan",89
+100000,Q1,no_index,2,2.714,"Index Scan, Seq Scan",89
+100000,Q1,no_index,3,2.614,"Index Scan, Seq Scan",89
+100000,Q1,no_index,4,2.642,"Index Scan, Seq Scan",89
+100000,Q1,no_index,5,2.547,"Index Scan, Seq Scan",89
+100000,Q1,index,1,0.145,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",89
+100000,Q1,index,2,0.134,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",89
+100000,Q1,index,3,0.125,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",89
+100000,Q1,index,4,0.135,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",89
+100000,Q1,index,5,0.122,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",89
+1000000,Q1,no_index,1,14.577,"Index Scan, Seq Scan",1068
+1000000,Q1,no_index,2,14.478,"Index Scan, Seq Scan",1068
+1000000,Q1,no_index,3,13.968,"Index Scan, Seq Scan",1068
+1000000,Q1,no_index,4,14.267,"Index Scan, Seq Scan",1068
+1000000,Q1,no_index,5,13.944,"Index Scan, Seq Scan",1068
+1000000,Q1,index,1,1.892,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",1068
+1000000,Q1,index,2,1.539,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",1068
+1000000,Q1,index,3,1.580,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",1068
+1000000,Q1,index,4,1.497,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",1068
+1000000,Q1,index,5,1.470,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",1068
+1000,Q2,no_index,1,0.121,Seq Scan,2
+1000,Q2,no_index,2,0.102,Seq Scan,2
+1000,Q2,no_index,3,0.105,Seq Scan,2
+1000,Q2,no_index,4,0.113,Seq Scan,2
+1000,Q2,no_index,5,0.100,Seq Scan,2
+1000,Q2,index,1,0.102,"Bitmap Heap Scan, Bitmap Index Scan, Seq Scan",2
+1000,Q2,index,2,0.112,"Bitmap Heap Scan, Bitmap Index Scan, Seq Scan",2
+1000,Q2,index,3,0.114,"Bitmap Heap Scan, Bitmap Index Scan, Seq Scan",2
+1000,Q2,index,4,0.100,"Bitmap Heap Scan, Bitmap Index Scan, Seq Scan",2
+1000,Q2,index,5,0.094,"Bitmap Heap Scan, Bitmap Index Scan, Seq Scan",2
+10000,Q2,no_index,1,0.929,Seq Scan,6
+10000,Q2,no_index,2,0.979,Seq Scan,6
+10000,Q2,no_index,3,0.887,Seq Scan,6
+10000,Q2,no_index,4,0.918,Seq Scan,6
+10000,Q2,no_index,5,0.923,Seq Scan,6
+10000,Q2,index,1,0.076,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",6
+10000,Q2,index,2,0.079,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",6
+10000,Q2,index,3,0.087,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",6
+10000,Q2,index,4,0.077,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",6
+10000,Q2,index,5,0.078,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",6
+100000,Q2,no_index,1,9.108,Seq Scan,7
+100000,Q2,no_index,2,9.603,Seq Scan,7
+100000,Q2,no_index,3,9.713,Seq Scan,7
+100000,Q2,no_index,4,10.908,Seq Scan,7
+100000,Q2,no_index,5,9.589,Seq Scan,7
+100000,Q2,index,1,0.846,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",7
+100000,Q2,index,2,0.771,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",7
+100000,Q2,index,3,0.783,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",7
+100000,Q2,index,4,0.766,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",7
+100000,Q2,index,5,0.759,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",7
+1000000,Q2,no_index,1,39.018,Seq Scan,7
+1000000,Q2,no_index,2,38.595,Seq Scan,7
+1000000,Q2,no_index,3,39.065,Seq Scan,7
+1000000,Q2,no_index,4,38.714,Seq Scan,7
+1000000,Q2,no_index,5,38.487,Seq Scan,7
+1000000,Q2,index,1,14.061,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",7
+1000000,Q2,index,2,8.554,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",7
+1000000,Q2,index,3,8.411,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",7
+1000000,Q2,index,4,8.852,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",7
+1000000,Q2,index,5,8.450,"Bitmap Heap Scan, Bitmap Index Scan, Index Scan",7
+1000,Q3,no_index,1,0.013,Seq Scan,1
+1000,Q3,no_index,2,0.012,Seq Scan,1
+1000,Q3,no_index,3,0.013,Seq Scan,1
+1000,Q3,no_index,4,0.012,Seq Scan,1
+1000,Q3,no_index,5,0.013,Seq Scan,1
+1000,Q3,index,1,0.014,Seq Scan,1
+1000,Q3,index,2,0.014,Seq Scan,1
+1000,Q3,index,3,0.014,Seq Scan,1
+1000,Q3,index,4,0.014,Seq Scan,1
+1000,Q3,index,5,0.014,Seq Scan,1
+10000,Q3,no_index,1,0.113,Seq Scan,1
+10000,Q3,no_index,2,0.111,Seq Scan,1
+10000,Q3,no_index,3,0.110,Seq Scan,1
+10000,Q3,no_index,4,0.112,Seq Scan,1
+10000,Q3,no_index,5,0.109,Seq Scan,1
+10000,Q3,index,1,0.004,Index Scan,1
+10000,Q3,index,2,0.006,Index Scan,1
+10000,Q3,index,3,0.004,Index Scan,1
+10000,Q3,index,4,0.003,Index Scan,1
+10000,Q3,index,5,0.003,Index Scan,1
+100000,Q3,no_index,1,1.305,Seq Scan,1
+100000,Q3,no_index,2,1.001,Seq Scan,1
+100000,Q3,no_index,3,1.116,Seq Scan,1
+100000,Q3,no_index,4,1.179,Seq Scan,1
+100000,Q3,no_index,5,1.072,Seq Scan,1
+100000,Q3,index,1,0.004,Index Scan,1
+100000,Q3,index,2,0.004,Index Scan,1
+100000,Q3,index,3,0.004,Index Scan,1
+100000,Q3,index,4,0.004,Index Scan,1
+100000,Q3,index,5,0.004,Index Scan,1
+1000000,Q3,no_index,1,8.112,Seq Scan,1
+1000000,Q3,no_index,2,7.802,Seq Scan,1
+1000000,Q3,no_index,3,7.891,Seq Scan,1
+1000000,Q3,no_index,4,7.857,Seq Scan,1
+1000000,Q3,no_index,5,7.942,Seq Scan,1
+1000000,Q3,index,1,0.006,Index Scan,1
+1000000,Q3,index,2,0.005,Index Scan,1
+1000000,Q3,index,3,0.005,Index Scan,1
+1000000,Q3,index,4,0.004,Index Scan,1
+1000000,Q3,index,5,0.004,Index Scan,1

@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: warehouse-postgres
+    command: ["postgres", "-c", "timezone=Asia/Almaty"]   # Java қосымшасымен бірдей уақыт белдеуі
+    environment:
+      POSTGRES_DB: warehouse_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      TZ: Asia/Almaty
+    ports:
+      - "15432:5432"   # хост:контейнер (5432/5433 порттары компьютердегі басқа PostgreSQL-ге тиесілі)
+    volumes:
+      # 01..05 *.sql скрипттері алғашқы іске қосуда автоматты орындалады
+      - ./db:/docker-entrypoint-initdb.d:ro
+      - ./backup:/backup
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d warehouse_db"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  pgdata:

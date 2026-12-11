@@ -1,0 +1,105 @@
+CALL
+                                                                QUERY PLAN                                                                
+------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2713.38..2713.62 rows=98 width=25) (actual time=2.912..2.915 rows=89 loops=1)
+   Sort Key: m.movement_date
+   Sort Method: quicksort  Memory: 29kB
+   Buffers: shared hit=1101
+   ->  Nested Loop  (cost=0.29..2710.14 rows=98 width=25) (actual time=0.019..2.896 rows=89 loops=1)
+         Buffers: shared hit=1101
+         ->  Seq Scan on movement_items i  (cost=0.00..2084.00 rows=98 width=20) (actual time=0.015..2.754 rows=89 loops=1)
+               Filter: (product_id = 417)
+               Rows Removed by Filter: 99911
+               Buffers: shared hit=834
+         ->  Index Scan using movements_pkey on movements m  (cost=0.29..6.39 rows=1 width=21) (actual time=0.001..0.001 rows=1 loops=89)
+               Index Cond: (movement_id = i.movement_id)
+               Buffers: shared hit=267
+ Planning:
+   Buffers: shared hit=57
+ Planning Time: 0.141 ms
+ Execution Time: 2.928 ms
+(17 rows)
+
+                                                                                                          QUERY PLAN                                                                                                          
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=3006.27..3007.12 rows=340 width=40) (actual time=9.633..9.635 rows=7 loops=1)
+   Sort Key: (date_trunc('day'::text, m.movement_date))
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=1124
+   ->  HashAggregate  (cost=2986.88..2991.98 rows=340 width=40) (actual time=9.627..9.630 rows=7 loops=1)
+         Group Key: date_trunc('day'::text, m.movement_date)
+         Batches: 1  Memory Usage: 37kB
+         Buffers: shared hit=1124
+         ->  Hash Join  (cost=877.60..2976.68 rows=1020 width=20) (actual time=1.579..9.422 rows=1002 loops=1)
+               Hash Cond: (i.movement_id = m.movement_id)
+               Buffers: shared hit=1124
+               ->  Seq Scan on movement_items i  (cost=0.00..1834.00 rows=100000 width=20) (actual time=0.010..3.755 rows=100000 loops=1)
+                     Buffers: shared hit=834
+               ->  Hash  (cost=873.35..873.35 rows=340 width=16) (actual time=1.540..1.541 rows=334 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 24kB
+                     Buffers: shared hit=290
+                     ->  Seq Scan on movements m  (cost=0.00..873.35 rows=340 width=16) (actual time=0.013..1.498 rows=334 loops=1)
+                           Filter: ((movement_date >= '2026-06-01 00:00:00'::timestamp without time zone) AND (movement_date < '2026-06-08 00:00:00'::timestamp without time zone) AND ((movement_type)::text = 'OUT'::text))
+                           Rows Removed by Filter: 33000
+                           Buffers: shared hit=290
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.175 ms
+ Execution Time: 9.662 ms
+(24 rows)
+
+CALL
+                                                                QUERY PLAN                                                                
+------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=921.35..921.60 rows=99 width=25) (actual time=0.213..0.216 rows=89 loops=1)
+   Sort Key: m.movement_date
+   Sort Method: quicksort  Memory: 29kB
+   Buffers: shared hit=354 read=2
+   ->  Nested Loop  (cost=5.35..918.07 rows=99 width=25) (actual time=0.019..0.197 rows=89 loops=1)
+         Buffers: shared hit=354 read=2
+         ->  Bitmap Heap Scan on movement_items i  (cost=5.06..287.62 rows=99 width=20) (actual time=0.015..0.074 rows=89 loops=1)
+               Recheck Cond: (product_id = 417)
+               Heap Blocks: exact=87
+               Buffers: shared hit=87 read=2
+               ->  Bitmap Index Scan on ix_items_product  (cost=0.00..5.04 rows=99 width=0) (actual time=0.007..0.007 rows=89 loops=1)
+                     Index Cond: (product_id = 417)
+                     Buffers: shared read=2
+         ->  Index Scan using movements_pkey on movements m  (cost=0.29..6.37 rows=1 width=21) (actual time=0.001..0.001 rows=1 loops=89)
+               Index Cond: (movement_id = i.movement_id)
+               Buffers: shared hit=267
+ Planning:
+   Buffers: shared hit=96 read=7
+ Planning Time: 0.233 ms
+ Execution Time: 0.229 ms
+(20 rows)
+
+                                                                                       QUERY PLAN                                                                                       
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=2357.68..2358.53 rows=342 width=40) (actual time=1.226..1.227 rows=7 loops=1)
+   Sort Key: (date_trunc('day'::text, m.movement_date))
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=1111 read=166
+   ->  HashAggregate  (cost=2338.15..2343.28 rows=342 width=40) (actual time=1.221..1.224 rows=7 loops=1)
+         Group Key: date_trunc('day'::text, m.movement_date)
+         Batches: 1  Memory Usage: 37kB
+         Buffers: shared hit=1111 read=166
+         ->  Nested Loop  (cost=15.47..2327.89 rows=1026 width=20) (actual time=0.062..1.015 rows=1002 loops=1)
+               Buffers: shared hit=1111 read=166
+               ->  Bitmap Heap Scan on movements m  (cost=15.18..317.08 rows=342 width=16) (actual time=0.058..0.260 rows=334 loops=1)
+                     Recheck Cond: ((movement_date >= '2026-06-01 00:00:00'::timestamp without time zone) AND (movement_date < '2026-06-08 00:00:00'::timestamp without time zone))
+                     Filter: ((movement_type)::text = 'OUT'::text)
+                     Rows Removed by Filter: 359
+                     Heap Blocks: exact=271
+                     Buffers: shared hit=271 read=4
+                     ->  Bitmap Index Scan on ix_mov_date  (cost=0.00..15.09 rows=680 width=0) (actual time=0.036..0.036 rows=693 loops=1)
+                           Index Cond: ((movement_date >= '2026-06-01 00:00:00'::timestamp without time zone) AND (movement_date < '2026-06-08 00:00:00'::timestamp without time zone))
+                           Buffers: shared read=4
+               ->  Index Scan using ix_items_movement on movement_items i  (cost=0.29..5.84 rows=3 width=20) (actual time=0.002..0.002 rows=3 loops=334)
+                     Index Cond: (movement_id = m.movement_id)
+                     Buffers: shared hit=840 read=162
+ Planning:
+   Buffers: shared hit=12
+ Planning Time: 0.101 ms
+ Execution Time: 1.244 ms
+(26 rows)
+

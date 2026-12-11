@@ -1,0 +1,77 @@
+=== Рөлдер және мүшелік ===
+   login    |     member_of     
+------------+-------------------
+ wh_admin   | {wh_admin_role}
+ wh_analyst | {wh_analyst_role}
+ wh_app     | {wh_admin_role}
+ wh_keeper  | {wh_keeper_role}
+(4 rows)
+
+=== Құқықтар матрицасы (has_table_privilege) ===
+         tbl         | admin_ins | keeper_sel | keeper_ins | keeper_upd | analyst_sel 
+---------------------+-----------+------------+------------+------------+-------------
+ products            | t         | t          | f          | f          | f
+ stock               | t         | t          | f          | f          | f
+ movements           | t         | t          | t          | f          | f
+ stock_audit         | f         | f          | f          | f          | f
+ v_stock_details     | t         | t          | f          | f          | t
+ mv_product_turnover | t         | f          | f          | f          | t
+(6 rows)
+
+--- 1. wh_analyst: көріністі оқи алады ---
+SET
+ warehouse_name  | total_value 
+-----------------+-------------
+ Оңтүстік қойма  | 26224300.00
+ Орталық қойма   | 31270690.00
+ Солтүстік қойма | 35742430.00
+(3 rows)
+
+--- 2. wh_analyst: products кестесін тікелей оқи алмайды (permission denied) ---
+ERROR:  permission denied for table products
+RESET
+--- 3. wh_keeper: шығыс құжатын процедура арқылы тіркей алады ---
+SET
+BEGIN
+ p_movement_id 
+---------------
+           620
+(1 row)
+
+ doc_number | movement_type 
+------------+---------------
+ OUT-SEC01  | OUT
+(1 row)
+
+ROLLBACK
+--- 4. wh_keeper: тауар бағасын өзгерте алмайды (permission denied) ---
+--- 5. wh_keeper: қалдықты тікелей өзгерте алмайды (permission denied) ---
+ERROR:  permission denied for table products
+ERROR:  permission denied for table stock
+RESET
+--- 6. wh_admin: аудит журналын өзгерте алмайды (permission denied) ---
+SET
+ERROR:  permission denied for table stock_audit
+--- 7. wh_admin: тауар бағасын өзгерте алады ---
+BEGIN
+   sku   |   price   
+---------+-----------
+ EL-1001 | 189990.00
+(1 row)
+
+UPDATE 1
+ROLLBACK
+RESET
+=== REVOKE демонстрациясы: талдаушыдан функцияны алып тастау, қайта беру ===
+REVOKE
+ after_revoke 
+--------------
+ f
+(1 row)
+
+GRANT
+ after_grant 
+-------------
+ t
+(1 row)
+

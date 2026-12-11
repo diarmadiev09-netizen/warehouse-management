@@ -1,0 +1,140 @@
+### IntelliJ IDEA HTTP Client үшін сұраныстар (Tools → HTTP Client)
+@base = http://localhost:8080
+
+### 1. Ашық ресурс (аутентификациясыз) → 200
+GET {{base}}/api/public/info
+
+### 2. Аутентификациясыз қорғалған ресурс → 401
+GET {{base}}/api/products
+
+### 3. Барлық тауарлар (USER) → 200
+GET {{base}}/api/products
+Authorization: Basic keeper keeper123
+
+### 4. Іздеу және сүзгі
+GET {{base}}/api/products?search=samsung&categoryId=1&active=true
+Authorization: Basic keeper keeper123
+
+### 5. Бір тауар → 200
+GET {{base}}/api/products/1
+Authorization: Basic keeper keeper123
+
+### 6. Жоқ тауар → 404
+GET {{base}}/api/products/9999
+Authorization: Basic keeper keeper123
+
+### 7. Тауар қосу (ADMIN) → 201
+POST {{base}}/api/products
+Authorization: Basic admin admin123
+Content-Type: application/json
+
+{
+  "sku": "SP-7001",
+  "name": "Футбол добы Adidas",
+  "categoryId": 1,
+  "unit": "дана",
+  "price": 12990,
+  "minStock": 10,
+  "supplierIds": [1, 6]
+}
+
+### 8. Қате деректер → 400
+POST {{base}}/api/products
+Authorization: Basic admin admin123
+Content-Type: application/json
+
+{ "sku": "bad sku", "name": "", "categoryId": 1, "unit": "шелек", "price": -5, "minStock": -1 }
+
+### 9. USER арқылы ADMIN әрекеті → 403
+POST {{base}}/api/products
+Authorization: Basic keeper keeper123
+Content-Type: application/json
+
+{ "sku": "SP-7002", "name": "Тест", "categoryId": 1, "unit": "дана", "price": 1, "minStock": 0 }
+
+### 10. Тауарды өзгерту (id-ді 7-сұраныстың жауабынан алыңыз) → 200
+PUT {{base}}/api/products/31
+Authorization: Basic admin admin123
+Content-Type: application/json
+
+{ "sku": "SP-7001", "name": "Футбол добы Adidas Pro", "categoryId": 1, "unit": "дана", "price": 14990, "minStock": 12, "supplierIds": [1] }
+
+### 11. Тауарды жою → 204
+DELETE {{base}}/api/products/31
+Authorization: Basic admin admin123
+
+### 12. Шығыс құжаты (USER) → 201, қалдықты триггер азайтады
+POST {{base}}/api/movements
+Authorization: Basic keeper keeper123
+Content-Type: application/json
+
+{
+  "type": "OUT",
+  "warehouseId": 1,
+  "employeeId": 2,
+  "note": "Клиентке босату",
+  "items": [ { "productId": 5, "quantity": 3 }, { "productId": 4, "quantity": 1 } ]
+}
+
+### 13. Кіріс құжаты → 201
+POST {{base}}/api/movements
+Authorization: Basic keeper keeper123
+Content-Type: application/json
+
+{ "type": "IN", "warehouseId": 2, "supplierId": 3, "employeeId": 3,
+  "items": [ { "productId": 16, "quantity": 100, "unitPrice": 2000 } ] }
+
+### 14. Ауыстыру → 201
+POST {{base}}/api/movements
+Authorization: Basic admin admin123
+Content-Type: application/json
+
+{ "type": "TRANSFER", "warehouseId": 1, "targetWarehouseId": 3, "employeeId": 1,
+  "items": [ { "productId": 1, "quantity": 2 } ] }
+
+### 15. Қалдықтан көп шығыс → 409 (PostgreSQL триггері)
+POST {{base}}/api/movements
+Authorization: Basic keeper keeper123
+Content-Type: application/json
+
+{ "type": "OUT", "warehouseId": 1, "employeeId": 2, "items": [ { "productId": 2, "quantity": 99999 } ] }
+
+### 16. Құжаттар тізімі сүзгімен
+GET {{base}}/api/movements?type=OUT&warehouseId=1&from=2026-11-01&to=2026-12-31&limit=20
+Authorization: Basic keeper keeper123
+
+### 17. Құжатты жою (сторно, ADMIN) → 204
+DELETE {{base}}/api/movements/611
+Authorization: Basic admin admin123
+
+### 18. Қалдықтар (v_stock_details)
+GET {{base}}/api/stock?warehouseId=1&status=АЗ
+Authorization: Basic keeper keeper123
+
+### 19. Есептер
+GET {{base}}/api/reports/warehouses
+Authorization: Basic keeper keeper123
+
+###
+GET {{base}}/api/reports/low-stock
+Authorization: Basic keeper keeper123
+
+###
+GET {{base}}/api/reports/turnover?limit=5
+Authorization: Basic keeper keeper123
+
+###
+GET {{base}}/api/reports/monthly-sales
+Authorization: Basic keeper keeper123
+
+###
+GET {{base}}/api/reports/balance/1?date=2026-06-30&warehouseId=1
+Authorization: Basic keeper keeper123
+
+### 20. Аудит (ADMIN) → 200; keeper → 403
+GET {{base}}/api/admin/audit?limit=10
+Authorization: Basic admin admin123
+
+###
+POST {{base}}/api/admin/refresh-reports
+Authorization: Basic admin admin123

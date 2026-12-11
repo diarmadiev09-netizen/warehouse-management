@@ -1,0 +1,45 @@
+﻿=== 1. Резервтік көшірме: pg_dump -Fc ===
+-rw-r--r-- 1 root root 92K Dec  7 23:53 /backup/warehouse_20261207_235316.dump
+Уақыты: 0.41 с
+=== 2. Қалпына келтіру: warehouse_restore ===
+Уақыты: 0.42 с
+=== 3. Дұрыстығын тексеру ===
+
+Объект            Түпнұсқа   Қалпына келтірілген Сәйкес
+------            --------   ------------------- ------
+categories        6          6                   ✔     
+employees         6          6                   ✔     
+functions+procs   11         11                  ✔     
+md5(stock)        1026977143 1026977143          ✔     
+movement_items    1377       1377                ✔     
+movements         591        591                 ✔     
+products          30         30                  ✔     
+product_suppliers 38         38                  ✔     
+stock             90         90                  ✔     
+stock_audit       1471       1471                ✔     
+suppliers         6          6                   ✔     
+triggers          6          6                   ✔     
+views+matviews    4          4                   ✔     
+warehouses        3          3                   ✔     
+
+
+
+Қалпына келтіру сәтті: барлық 14 көрсеткіш сәйкес келеді.
+=== 4. Қалпына келтірілген ДҚ-да триггер жұмысын тексеру ===
+ before 
+--------
+     26
+(1 row)
+
+BEGIN
+ p_movement_id 
+---------------
+           621
+(1 row)
+
+ quantity 
+----------
+       36
+(1 row)
+
+ROLLBACK
